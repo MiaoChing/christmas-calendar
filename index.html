@@ -1,0 +1,1142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 10.7px 0.0px; line-height: 18.4px; font: 16.0px Helvetica; color: #000000; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 16.0px 'Songti TC'; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!doctype html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1"> &lt;head&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;title&gt;Christmas Count Down Calendar&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;script src="/_sdk/element_sdk.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;amp;family=Inter:wght@300;400;500&amp;amp;display=swap" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;style&gt;</span></p>
+<p class="p1"><span class="s1">        body {</span></p>
+<p class="p1"><span class="s1">            box-sizing: border-box;</span></p>
+<p class="p1"><span class="s1">            margin: 0;</span></p>
+<p class="p1"><span class="s1">            padding: 0;</span></p>
+<p class="p1"><span class="s1">            font-family: 'Inter', sans-serif;</span></p>
+<p class="p1"><span class="s1">            background:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                linear-gradient(135deg, #0a0e27 0%, #1a1f3a 15%, #2d1b69 30%, #4a148c 45%, #6a1b9a 60%, #2d1b69 75%, #1a1f3a 85%, #0a0e27 100%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(ellipse at 20% 80%, rgba(255, 215, 0, 0.15) 0%, transparent 40%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(ellipse at 80% 20%, rgba(139, 69, 19, 0.2) 0%, transparent 50%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(ellipse at 40% 40%, rgba(184, 134, 11, 0.25) 0%, transparent 60%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(ellipse at 60% 10%, rgba(255, 255, 255, 0.08) 0%, transparent 40%);</span></p>
+<p class="p1"><span class="s1">            min-height: 100%;</span></p>
+<p class="p1"><span class="s1">            color: #f8fafc;</span></p>
+<p class="p1"><span class="s1">            overflow-x: hidden;</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">            animation: backgroundShift 20s ease-in-out infinite;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes backgroundShift {</span></p>
+<p class="p1"><span class="s1">            0%, 100% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                background-position: 0% 50%, 20% 80%, 80% 20%, 40% 40%, 60% 10%;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            50% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                background-position: 100% 50%, 80% 20%, 20% 80%, 60% 60%, 40% 90%;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        html {</span></p>
+<p class="p1"><span class="s1">            height: 100%;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        /* Magical background pattern */</span></p>
+<p class="p1"><span class="s1">        body::before {</span></p>
+<p class="p1"><span class="s1">            content: '';</span></p>
+<p class="p1"><span class="s1">            position: fixed;</span></p>
+<p class="p1"><span class="s1">            top: 0;</span></p>
+<p class="p1"><span class="s1">            left: 0;</span></p>
+<p class="p1"><span class="s1">            width: 100%;</span></p>
+<p class="p1"><span class="s1">            height: 100%;</span></p>
+<p class="p1"><span class="s1">            background-image:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                radial-gradient(circle at 15% 25%, rgba(255, 215, 0, 0.25) 0%, rgba(255, 215, 0, 0.1) 30%, transparent 50%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(circle at 85% 75%, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.08) 35%, transparent 60%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 40%, transparent 70%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(circle at 30% 90%, rgba(255, 215, 0, 0.18) 0%, rgba(255, 215, 0, 0.06) 30%, transparent 50%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(circle at 70% 40%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(circle at 20% 60%, rgba(255, 20, 147, 0.1) 0%, transparent 35%);</span></p>
+<p class="p1"><span class="s1">            pointer-events: none;</span></p>
+<p class="p1"><span class="s1">            z-index: 1;</span></p>
+<p class="p1"><span class="s1">            animation: shimmer 12s ease-in-out infinite;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes shimmer {</span></p>
+<p class="p1"><span class="s1">            0%, 100% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                opacity: 0.9;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transform: scale(1) rotate(0deg);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            33% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                opacity: 1.2;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transform: scale(1.02) rotate(1deg);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            66% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                opacity: 0.95;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transform: scale(0.98) rotate(-0.5deg);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        /* Animated background elements */</span></p>
+<p class="p1"><span class="s1">        .snow-container {</span></p>
+<p class="p1"><span class="s1">            position: fixed;</span></p>
+<p class="p1"><span class="s1">            top: 0;</span></p>
+<p class="p1"><span class="s1">            left: 0;</span></p>
+<p class="p1"><span class="s1">            width: 100%;</span></p>
+<p class="p1"><span class="s1">            height: 100%;</span></p>
+<p class="p1"><span class="s1">            pointer-events: none;</span></p>
+<p class="p1"><span class="s1">            z-index: 2;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .snowflake {</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            color: rgba(248, 250, 252, 0.7);</span></p>
+<p class="p1"><span class="s1">            user-select: none;</span></p>
+<p class="p1"><span class="s1">            pointer-events: none;</span></p>
+<p class="p1"><span class="s1">            font-size: 0.9rem;</span></p>
+<p class="p1"><span class="s1">            animation: fall linear infinite;</span></p>
+<p class="p1"><span class="s1">            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes fall {</span></p>
+<p class="p1"><span class="s1">            0% {</span></p>
+<p class="p1"><span class="s1">                transform: translateY(-100vh) rotate(0deg);</span></p>
+<p class="p1"><span class="s1">                opacity: 0.8;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            100% {</span></p>
+<p class="p1"><span class="s1">                transform: translateY(100vh) rotate(360deg);</span></p>
+<p class="p1"><span class="s1">                opacity: 0;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .twinkling-lights {</span></p>
+<p class="p1"><span class="s1">            position: fixed;</span></p>
+<p class="p1"><span class="s1">            top: 0;</span></p>
+<p class="p1"><span class="s1">            left: 0;</span></p>
+<p class="p1"><span class="s1">            width: 100%;</span></p>
+<p class="p1"><span class="s1">            height: 100%;</span></p>
+<p class="p1"><span class="s1">            pointer-events: none;</span></p>
+<p class="p1"><span class="s1">            z-index: 3;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .light {</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            width: 4px;</span></p>
+<p class="p1"><span class="s1">            height: 4px;</span></p>
+<p class="p1"><span class="s1">            background: radial-gradient(circle, #ffd700 0%, #ffed4e 40%, rgba(255, 215, 0, 0.3) 70%, transparent 100%);</span></p>
+<p class="p1"><span class="s1">            border-radius: 50%;</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 0 15px #ffd700,</span></p>
+<p class="p1"><span class="s1">                0 0 30px rgba(255, 215, 0, 0.6),</span></p>
+<p class="p1"><span class="s1">                0 0 45px rgba(255, 215, 0, 0.3);</span></p>
+<p class="p1"><span class="s1">            animation: twinkle 4s infinite;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .light:nth-child(odd) {</span></p>
+<p class="p1"><span class="s1">            animation-duration: 3s;</span></p>
+<p class="p1"><span class="s1">            background: radial-gradient(circle, #e6f3ff 0%, #b3d9ff 40%, rgba(230, 243, 255, 0.3) 70%, transparent 100%);</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 0 12px #e6f3ff,</span></p>
+<p class="p1"><span class="s1">                0 0 24px rgba(230, 243, 255, 0.5),</span></p>
+<p class="p1"><span class="s1">                0 0 36px rgba(230, 243, 255, 0.3);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .light:nth-child(3n) {</span></p>
+<p class="p1"><span class="s1">            animation-duration: 5s;</span></p>
+<p class="p1"><span class="s1">            background: radial-gradient(circle, #ff69b4 0%, #ff1493 40%, rgba(255, 20, 147, 0.3) 70%, transparent 100%);</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 0 10px #ff69b4,</span></p>
+<p class="p1"><span class="s1">                0 0 20px rgba(255, 105, 180, 0.4),</span></p>
+<p class="p1"><span class="s1">                0 0 30px rgba(255, 20, 147, 0.2);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .light:nth-child(4n) {</span></p>
+<p class="p1"><span class="s1">            animation-duration: 6s;</span></p>
+<p class="p1"><span class="s1">            background: radial-gradient(circle, #9370db 0%, #8a2be2 40%, rgba(138, 43, 226, 0.3) 70%, transparent 100%);</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 0 8px #9370db,</span></p>
+<p class="p1"><span class="s1">                0 0 16px rgba(147, 112, 219, 0.4),</span></p>
+<p class="p1"><span class="s1">                0 0 24px rgba(138, 43, 226, 0.2);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes twinkle {</span></p>
+<p class="p1"><span class="s1">            0%, 100% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                opacity: 0.4;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transform: scale(1) rotate(0deg);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            25% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                opacity: 0.9;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transform: scale(1.4) rotate(90deg);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            50% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                opacity: 1;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transform: scale(1.8) rotate(180deg);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            75% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                opacity: 0.7;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transform: scale(1.3) rotate(270deg);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .container {</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">            z-index: 10;</span></p>
+<p class="p1"><span class="s1">            max-width: 1100px;</span></p>
+<p class="p1"><span class="s1">            margin: 0 auto;</span></p>
+<p class="p1"><span class="s1">            padding: 3rem 2rem;</span></p>
+<p class="p1"><span class="s1">            min-height: 100%;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .header {</span></p>
+<p class="p1"><span class="s1">            text-align: center;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 4rem;</span></p>
+<p class="p1"><span class="s1">            padding: 3rem 0;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .main-title {</span></p>
+<p class="p1"><span class="s1">            font-family: 'Playfair Display', serif;</span></p>
+<p class="p1"><span class="s1">            font-size: 4rem;</span></p>
+<p class="p1"><span class="s1">            font-weight: 400;</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 20%, #fff 40%, #ffed4e 60%, #ffd700 80%, #ff69b4 100%);</span></p>
+<p class="p1"><span class="s1">            -webkit-background-clip: text;</span></p>
+<p class="p1"><span class="s1">            -webkit-text-fill-color: transparent;</span></p>
+<p class="p1"><span class="s1">            background-clip: text;</span></p>
+<p class="p1"><span class="s1">            text-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 0 40px rgba(255, 215, 0, 0.8),</span></p>
+<p class="p1"><span class="s1">                0 0 80px rgba(255, 215, 0, 0.5),</span></p>
+<p class="p1"><span class="s1">                0 0 120px rgba(255, 215, 0, 0.3);</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 1.5rem;</span></p>
+<p class="p1"><span class="s1">            letter-spacing: -0.02em;</span></p>
+<p class="p1"><span class="s1">            line-height: 1.1;</span></p>
+<p class="p1"><span class="s1">            animation: titleGlow 4s ease-in-out infinite alternate;</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .main-title::before {</span></p>
+<p class="p1"><span class="s1">            content: attr(data-text);</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            top: 0;</span></p>
+<p class="p1"><span class="s1">            left: 0;</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(135deg, rgba(255, 215, 0, 0.4) 0%, rgba(255, 237, 78, 0.3) 50%, rgba(255, 255, 255, 0.2) 100%);</span></p>
+<p class="p1"><span class="s1">            -webkit-background-clip: text;</span></p>
+<p class="p1"><span class="s1">            -webkit-text-fill-color: transparent;</span></p>
+<p class="p1"><span class="s1">            background-clip: text;</span></p>
+<p class="p1"><span class="s1">            filter: blur(3px);</span></p>
+<p class="p1"><span class="s1">            z-index: -1;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes titleGlow {</span></p>
+<p class="p1"><span class="s1">            0% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                text-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                    0 0 40px rgba(255, 215, 0, 0.8),</span></p>
+<p class="p1"><span class="s1">                    0 0 80px rgba(255, 215, 0, 0.5),</span></p>
+<p class="p1"><span class="s1">                    0 0 120px rgba(255, 215, 0, 0.3);</span></p>
+<p class="p1"><span class="s1">                transform: scale(1);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            100% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                text-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                    0 0 60px rgba(255, 215, 0, 1),</span></p>
+<p class="p1"><span class="s1">                    0 0 120px rgba(255, 215, 0, 0.7),</span></p>
+<p class="p1"><span class="s1">                    0 0 180px rgba(255, 215, 0, 0.5);</span></p>
+<p class="p1"><span class="s1">                transform: scale(1.02);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .subtitle {</span></p>
+<p class="p1"><span class="s1">            font-size: 1.2rem;</span></p>
+<p class="p1"><span class="s1">            color: rgba(248, 250, 252, 0.9);</span></p>
+<p class="p1"><span class="s1">            font-weight: 300;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 2rem;</span></p>
+<p class="p1"><span class="s1">            letter-spacing: 0.02em;</span></p>
+<p class="p1"><span class="s1">            max-width: 600px;</span></p>
+<p class="p1"><span class="s1">            margin-left: auto;</span></p>
+<p class="p1"><span class="s1">            margin-right: auto;</span></p>
+<p class="p1"><span class="s1">            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .countdown-section {</span></p>
+<p class="p1"><span class="s1">            background:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.8) 50%, rgba(45, 27, 105, 0.7) 100%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(ellipse at center, rgba(255, 215, 0, 0.15) 0%, transparent 70%);</span></p>
+<p class="p1"><span class="s1">            backdrop-filter: blur(30px) saturate(1.3);</span></p>
+<p class="p1"><span class="s1">            border-radius: 35px;</span></p>
+<p class="p1"><span class="s1">            padding: 4rem 3rem;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 4rem;</span></p>
+<p class="p1"><span class="s1">            border: 2px solid transparent;</span></p>
+<p class="p1"><span class="s1">            background-clip: padding-box;</span></p>
+<p class="p1"><span class="s1">            text-align: center;</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 25px 70px rgba(0, 0, 0, 0.5),</span></p>
+<p class="p1"><span class="s1">                0 10px 30px rgba(255, 215, 0, 0.2),</span></p>
+<p class="p1"><span class="s1">                inset 0 1px 0 rgba(255, 255, 255, 0.2),</span></p>
+<p class="p1"><span class="s1">                0 0 0 1px rgba(255, 215, 0, 0.3);</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">            overflow: hidden;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .countdown-section::before {</span></p>
+<p class="p1"><span class="s1">            content: '';</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            top: 0;</span></p>
+<p class="p1"><span class="s1">            left: 0;</span></p>
+<p class="p1"><span class="s1">            right: 0;</span></p>
+<p class="p1"><span class="s1">            bottom: 0;</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(45deg, transparent 30%, rgba(255, 215, 0, 0.15) 50%, transparent 70%);</span></p>
+<p class="p1"><span class="s1">            animation: shimmerSweep 6s ease-in-out infinite;</span></p>
+<p class="p1"><span class="s1">            pointer-events: none;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes shimmerSweep {</span></p>
+<p class="p1"><span class="s1">            0% { transform: translateX(-100%) rotate(-10deg); }</span></p>
+<p class="p1"><span class="s1">            50% { transform: translateX(100%) rotate(10deg); }</span></p>
+<p class="p1"><span class="s1">            100% { transform: translateX(-100%) rotate(-10deg); }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .countdown-label {</span></p>
+<p class="p1"><span class="s1">            font-size: 1.3rem;</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 30%, #fff 50%, #ffed4e 70%, #ffd700 100%);</span></p>
+<p class="p1"><span class="s1">            -webkit-background-clip: text;</span></p>
+<p class="p1"><span class="s1">            -webkit-text-fill-color: transparent;</span></p>
+<p class="p1"><span class="s1">            background-clip: text;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 2rem;</span></p>
+<p class="p1"><span class="s1">            font-weight: 600;</span></p>
+<p class="p1"><span class="s1">            letter-spacing: 0.1em;</span></p>
+<p class="p1"><span class="s1">            text-transform: uppercase;</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">            z-index: 2;</span></p>
+<p class="p1"><span class="s1">            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-toggle-container {</span></p>
+<p class="p1"><span class="s1">            display: flex;</span></p>
+<p class="p1"><span class="s1">            flex-direction: column;</span></p>
+<p class="p1"><span class="s1">            align-items: center;</span></p>
+<p class="p1"><span class="s1">            gap: 1rem;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 2.5rem;</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">            z-index: 2;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-toggle-btn {</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(135deg, rgba(255, 215, 0, 0.25) 0%, rgba(255, 215, 0, 0.15) 100%);</span></p>
+<p class="p1"><span class="s1">            border: 2px solid rgba(255, 215, 0, 0.5);</span></p>
+<p class="p1"><span class="s1">            border-radius: 50px;</span></p>
+<p class="p1"><span class="s1">            padding: 1rem 2.5rem;</span></p>
+<p class="p1"><span class="s1">            color: #ffd700;</span></p>
+<p class="p1"><span class="s1">            font-size: 1rem;</span></p>
+<p class="p1"><span class="s1">            font-weight: 600;</span></p>
+<p class="p1"><span class="s1">            cursor: pointer;</span></p>
+<p class="p1"><span class="s1">            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);</span></p>
+<p class="p1"><span class="s1">            display: flex;</span></p>
+<p class="p1"><span class="s1">            align-items: center;</span></p>
+<p class="p1"><span class="s1">            gap: 0.5rem;</span></p>
+<p class="p1"><span class="s1">            backdrop-filter: blur(15px);</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 6px 20px rgba(255, 215, 0, 0.3),</span></p>
+<p class="p1"><span class="s1">                inset 0 1px 0 rgba(255, 255, 255, 0.2);</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">            overflow: hidden;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-toggle-btn::before {</span></p>
+<p class="p1"><span class="s1">            content: '';</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            top: 0;</span></p>
+<p class="p1"><span class="s1">            left: -100%;</span></p>
+<p class="p1"><span class="s1">            width: 100%;</span></p>
+<p class="p1"><span class="s1">            height: 100%;</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);</span></p>
+<p class="p1"><span class="s1">            transition: left 0.6s ease;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-toggle-btn:hover {</span></p>
+<p class="p1"><span class="s1">            transform: translateY(-3px) scale(1.05);</span></p>
+<p class="p1"><span class="s1">            border-color: rgba(255, 215, 0, 0.7);</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 12px 35px rgba(255, 215, 0, 0.4),</span></p>
+<p class="p1"><span class="s1">                inset 0 1px 0 rgba(255, 255, 255, 0.3);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-toggle-btn:hover::before {</span></p>
+<p class="p1"><span class="s1">            left: 100%;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-toggle-btn:active {</span></p>
+<p class="p1"><span class="s1">            transform: translateY(-1px) scale(1.02);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .toggle-icon {</span></p>
+<p class="p1"><span class="s1">            font-size: 1.3rem;</span></p>
+<p class="p1"><span class="s1">            animation: rotate 3s linear infinite;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes rotate {</span></p>
+<p class="p1"><span class="s1">            from { transform: rotate(0deg); }</span></p>
+<p class="p1"><span class="s1">            to { transform: rotate(360deg); }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-toggle-btn:hover .toggle-icon {</span></p>
+<p class="p1"><span class="s1">            animation-duration: 0.3s;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-indicator {</span></p>
+<p class="p1"><span class="s1">            display: flex;</span></p>
+<p class="p1"><span class="s1">            flex-direction: column;</span></p>
+<p class="p1"><span class="s1">            align-items: center;</span></p>
+<p class="p1"><span class="s1">            gap: 0.4rem;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-badge {</span></p>
+<p class="p1"><span class="s1">            padding: 0.5rem 1.2rem;</span></p>
+<p class="p1"><span class="s1">            border-radius: 25px;</span></p>
+<p class="p1"><span class="s1">            font-size: 0.8rem;</span></p>
+<p class="p1"><span class="s1">            font-weight: 700;</span></p>
+<p class="p1"><span class="s1">            letter-spacing: 0.1em;</span></p>
+<p class="p1"><span class="s1">            text-transform: uppercase;</span></p>
+<p class="p1"><span class="s1">            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-badge.demo {</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 50%, #ff4757 100%);</span></p>
+<p class="p1"><span class="s1">            color: white;</span></p>
+<p class="p1"><span class="s1">            border: 1px solid rgba(255, 255, 255, 0.3);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-badge.live {</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(135deg, #00d2d3 0%, #54a0ff 50%, #5f27cd 100%);</span></p>
+<p class="p1"><span class="s1">            color: white;</span></p>
+<p class="p1"><span class="s1">            border: 1px solid rgba(255, 255, 255, 0.3);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mode-description {</span></p>
+<p class="p1"><span class="s1">            font-size: 0.75rem;</span></p>
+<p class="p1"><span class="s1">            color: rgba(248, 250, 252, 0.7);</span></p>
+<p class="p1"><span class="s1">            text-align: center;</span></p>
+<p class="p1"><span class="s1">            font-style: italic;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .countdown-timer {</span></p>
+<p class="p1"><span class="s1">            display: flex;</span></p>
+<p class="p1"><span class="s1">            justify-content: center;</span></p>
+<p class="p1"><span class="s1">            gap: 2.5rem;</span></p>
+<p class="p1"><span class="s1">            flex-wrap: wrap;</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">            z-index: 2;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .time-unit {</span></p>
+<p class="p1"><span class="s1">            background:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 215, 0, 0.08) 50%, rgba(138, 43, 226, 0.05) 100%);</span></p>
+<p class="p1"><span class="s1">            backdrop-filter: blur(20px);</span></p>
+<p class="p1"><span class="s1">            border-radius: 25px;</span></p>
+<p class="p1"><span class="s1">            padding: 3rem 2.5rem;</span></p>
+<p class="p1"><span class="s1">            min-width: 130px;</span></p>
+<p class="p1"><span class="s1">            border: 2px solid rgba(255, 215, 0, 0.4);</span></p>
+<p class="p1"><span class="s1">            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">            overflow: hidden;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .time-unit::before {</span></p>
+<p class="p1"><span class="s1">            content: '';</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            top: 0;</span></p>
+<p class="p1"><span class="s1">            left: 0;</span></p>
+<p class="p1"><span class="s1">            right: 0;</span></p>
+<p class="p1"><span class="s1">            bottom: 0;</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(138, 43, 226, 0.1) 100%);</span></p>
+<p class="p1"><span class="s1">            opacity: 0;</span></p>
+<p class="p1"><span class="s1">            transition: opacity 0.4s ease;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .time-unit:hover {</span></p>
+<p class="p1"><span class="s1">            transform: translateY(-10px) scale(1.08);</span></p>
+<p class="p1"><span class="s1">            border-color: rgba(255, 215, 0, 0.7);</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 25px 50px rgba(255, 215, 0, 0.3),</span></p>
+<p class="p1"><span class="s1">                0 0 40px rgba(255, 215, 0, 0.4);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .time-unit:hover::before {</span></p>
+<p class="p1"><span class="s1">            opacity: 1;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .time-number {</span></p>
+<p class="p1"><span class="s1">            font-size: 3rem;</span></p>
+<p class="p1"><span class="s1">            font-weight: 300;</span></p>
+<p class="p1"><span class="s1">            color: #f8fafc;</span></p>
+<p class="p1"><span class="s1">            display: block;</span></p>
+<p class="p1"><span class="s1">            font-family: 'Playfair Display', serif;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 0.5rem;</span></p>
+<p class="p1"><span class="s1">            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .time-label {</span></p>
+<p class="p1"><span class="s1">            font-size: 0.9rem;</span></p>
+<p class="p1"><span class="s1">            color: rgba(248, 250, 252, 0.8);</span></p>
+<p class="p1"><span class="s1">            text-transform: uppercase;</span></p>
+<p class="p1"><span class="s1">            letter-spacing: 0.1em;</span></p>
+<p class="p1"><span class="s1">            font-weight: 500;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .calendar-grid {</span></p>
+<p class="p1"><span class="s1">            display: grid;</span></p>
+<p class="p1"><span class="s1">            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));</span></p>
+<p class="p1"><span class="s1">            gap: 2.5rem;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 4rem;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card {</span></p>
+<p class="p1"><span class="s1">            background:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.7) 50%, rgba(45, 27, 105, 0.6) 100%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(ellipse at top left, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.05) 40%, transparent 70%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(ellipse at bottom right, rgba(138, 43, 226, 0.15) 0%, transparent 50%);</span></p>
+<p class="p1"><span class="s1">            backdrop-filter: blur(30px) saturate(1.2);</span></p>
+<p class="p1"><span class="s1">            border-radius: 30px;</span></p>
+<p class="p1"><span class="s1">            padding: 3.5rem 3rem;</span></p>
+<p class="p1"><span class="s1">            border: 2px solid transparent;</span></p>
+<p class="p1"><span class="s1">            background-clip: padding-box;</span></p>
+<p class="p1"><span class="s1">            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);</span></p>
+<p class="p1"><span class="s1">            position: relative;</span></p>
+<p class="p1"><span class="s1">            overflow: hidden;</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 20px 50px rgba(0, 0, 0, 0.4),</span></p>
+<p class="p1"><span class="s1">                0 8px 25px rgba(255, 215, 0, 0.15),</span></p>
+<p class="p1"><span class="s1">                inset 0 1px 0 rgba(255, 255, 255, 0.2),</span></p>
+<p class="p1"><span class="s1">                inset 0 -1px 0 rgba(255, 215, 0, 0.1);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card::before {</span></p>
+<p class="p1"><span class="s1">            content: '';</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            top: 0;</span></p>
+<p class="p1"><span class="s1">            left: 0;</span></p>
+<p class="p1"><span class="s1">            right: 0;</span></p>
+<p class="p1"><span class="s1">            bottom: 0;</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(135deg,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                rgba(255, 215, 0, 0.1) 0%,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transparent 30%,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                rgba(138, 43, 226, 0.08) 70%,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transparent 100%);</span></p>
+<p class="p1"><span class="s1">            border-radius: 30px;</span></p>
+<p class="p1"><span class="s1">            border: 2px solid;</span></p>
+<p class="p1"><span class="s1">            border-image: linear-gradient(135deg,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                rgba(255, 215, 0, 0.4) 0%,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                rgba(255, 215, 0, 0.2) 25%,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                rgba(138, 43, 226, 0.3) 75%,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                rgba(255, 215, 0, 0.4) 100%) 1;</span></p>
+<p class="p1"><span class="s1">            opacity: 0;</span></p>
+<p class="p1"><span class="s1">            transition: opacity 0.4s ease;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card::after {</span></p>
+<p class="p1"><span class="s1">            content: '';</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            top: 50%;</span></p>
+<p class="p1"><span class="s1">            left: 50%;</span></p>
+<p class="p1"><span class="s1">            width: 0;</span></p>
+<p class="p1"><span class="s1">            height: 0;</span></p>
+<p class="p1"><span class="s1">            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);</span></p>
+<p class="p1"><span class="s1">            border-radius: 50%;</span></p>
+<p class="p1"><span class="s1">            transform: translate(-50%, -50%);</span></p>
+<p class="p1"><span class="s1">            transition: all 0.8s ease;</span></p>
+<p class="p1"><span class="s1">            pointer-events: none;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card.available {</span></p>
+<p class="p1"><span class="s1">            border-color: rgba(255, 215, 0, 0.6);</span></p>
+<p class="p1"><span class="s1">            background:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.8) 50%, rgba(45, 27, 105, 0.7) 100%),</span></p>
+<p class="p1"><span class="s1">                radial-gradient(ellipse at top left, rgba(255, 215, 0, 0.25) 0%, rgba(255, 215, 0, 0.08) 40%, transparent 70%);</span></p>
+<p class="p1"><span class="s1">            cursor: pointer;</span></p>
+<p class="p1"><span class="s1">            transform: translateY(0);</span></p>
+<p class="p1"><span class="s1">            filter: none;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card.available::before {</span></p>
+<p class="p1"><span class="s1">            opacity: 1;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card.available:hover {</span></p>
+<p class="p1"><span class="s1">            transform: translateY(-15px) scale(1.03);</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 35px 70px rgba(255, 215, 0, 0.25),</span></p>
+<p class="p1"><span class="s1">                0 0 50px rgba(255, 215, 0, 0.4),</span></p>
+<p class="p1"><span class="s1">                inset 0 1px 0 rgba(255, 255, 255, 0.3);</span></p>
+<p class="p1"><span class="s1">            border-color: rgba(255, 215, 0, 0.8);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card.available:hover::after {</span></p>
+<p class="p1"><span class="s1">            width: 250px;</span></p>
+<p class="p1"><span class="s1">            height: 250px;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card.locked {</span></p>
+<p class="p1"><span class="s1">            opacity: 0.5;</span></p>
+<p class="p1"><span class="s1">            background:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                linear-gradient(135deg, rgba(15, 23, 42, 0.4) 0%, rgba(30, 41, 59, 0.3) 100%);</span></p>
+<p class="p1"><span class="s1">            border-color: rgba(255, 255, 255, 0.1);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card.locked .day-content {</span></p>
+<p class="p1"><span class="s1">            filter: blur(1px);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-number {</span></p>
+<p class="p1"><span class="s1">            font-family: 'Playfair Display', serif;</span></p>
+<p class="p1"><span class="s1">            font-size: 2.5rem;</span></p>
+<p class="p1"><span class="s1">            font-weight: 400;</span></p>
+<p class="p1"><span class="s1">            color: #d4af37;</span></p>
+<p class="p1"><span class="s1">            text-align: center;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 1.5rem;</span></p>
+<p class="p1"><span class="s1">            letter-spacing: -0.01em;</span></p>
+<p class="p1"><span class="s1">            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-content {</span></p>
+<p class="p1"><span class="s1">            font-size: 1.1rem;</span></p>
+<p class="p1"><span class="s1">            line-height: 1.6;</span></p>
+<p class="p1"><span class="s1">            color: rgba(248, 250, 252, 0.95);</span></p>
+<p class="p1"><span class="s1">            text-align: center;</span></p>
+<p class="p1"><span class="s1">            font-weight: 400;</span></p>
+<p class="p1"><span class="s1">            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .locked-message {</span></p>
+<p class="p1"><span class="s1">            text-align: center;</span></p>
+<p class="p1"><span class="s1">            color: rgba(248, 250, 252, 0.6);</span></p>
+<p class="p1"><span class="s1">            font-style: italic;</span></p>
+<p class="p1"><span class="s1">            font-size: 1rem;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .ornament-decoration {</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            top: 25px;</span></p>
+<p class="p1"><span class="s1">            right: 25px;</span></p>
+<p class="p1"><span class="s1">            width: 15px;</span></p>
+<p class="p1"><span class="s1">            height: 15px;</span></p>
+<p class="p1"><span class="s1">            background: radial-gradient(circle, #ffd700 0%, #ffed4e 60%, rgba(255, 215, 0, 0.3) 100%);</span></p>
+<p class="p1"><span class="s1">            border-radius: 50%;</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 0 20px rgba(255, 215, 0, 1),</span></p>
+<p class="p1"><span class="s1">                0 0 40px rgba(255, 215, 0, 0.6),</span></p>
+<p class="p1"><span class="s1">                inset 0 3px 6px rgba(255, 255, 255, 0.4);</span></p>
+<p class="p1"><span class="s1">            animation: ornamentPulse 3s ease-in-out infinite;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .ornament-decoration::before {</span></p>
+<p class="p1"><span class="s1">            content: '';</span></p>
+<p class="p1"><span class="s1">            position: absolute;</span></p>
+<p class="p1"><span class="s1">            top: -4px;</span></p>
+<p class="p1"><span class="s1">            left: 50%;</span></p>
+<p class="p1"><span class="s1">            transform: translateX(-50%);</span></p>
+<p class="p1"><span class="s1">            width: 5px;</span></p>
+<p class="p1"><span class="s1">            height: 8px;</span></p>
+<p class="p1"><span class="s1">            background: linear-gradient(180deg, #8b4513 0%, #d2691e 100%);</span></p>
+<p class="p1"><span class="s1">            border-radius: 3px 3px 0 0;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes ornamentPulse {</span></p>
+<p class="p1"><span class="s1">            0%, 100% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transform: scale(1);</span></p>
+<p class="p1"><span class="s1">                box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                    0 0 20px rgba(255, 215, 0, 1),</span></p>
+<p class="p1"><span class="s1">                    0 0 40px rgba(255, 215, 0, 0.6);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            50% {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                transform: scale(1.15);</span></p>
+<p class="p1"><span class="s1">                box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                    0 0 30px rgba(255, 215, 0, 1.2),</span></p>
+<p class="p1"><span class="s1">                    0 0 60px rgba(255, 215, 0, 0.8);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .gift-icon {</span></p>
+<p class="p1"><span class="s1">            font-size: 3.5rem;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 1.5rem;</span></p>
+<p class="p1"><span class="s1">            display: block;</span></p>
+<p class="p1"><span class="s1">            text-align: center;</span></p>
+<p class="p1"><span class="s1">            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));</span></p>
+<p class="p1"><span class="s1">            animation: giftFloat 4s ease-in-out infinite;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes giftFloat {</span></p>
+<p class="p1"><span class="s1">            0%, 100% { transform: translateY(0px) rotate(0deg); }</span></p>
+<p class="p1"><span class="s1">            25% { transform: translateY(-8px) rotate(2deg); }</span></p>
+<p class="p1"><span class="s1">            50% { transform: translateY(-5px) rotate(0deg); }</span></p>
+<p class="p1"><span class="s1">            75% { transform: translateY(-8px) rotate(-2deg); }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .reveal-button {</span></p>
+<p class="p1"><span class="s1">            text-align: center;</span></p>
+<p class="p1"><span class="s1">            padding: 1.5rem;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .mystery-text {</span></p>
+<p class="p1"><span class="s1">            font-size: 1.2rem;</span></p>
+<p class="p1"><span class="s1">            color: #ffd700;</span></p>
+<p class="p1"><span class="s1">            font-weight: 600;</span></p>
+<p class="p1"><span class="s1">            margin-bottom: 0.8rem;</span></p>
+<p class="p1"><span class="s1">            text-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 0 20px rgba(255, 215, 0, 1),</span></p>
+<p class="p1"><span class="s1">                0 2px 4px rgba(0, 0, 0, 0.8);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .click-hint {</span></p>
+<p class="p1"><span class="s1">            font-size: 0.9rem;</span></p>
+<p class="p1"><span class="s1">            color: rgba(248, 250, 252, 0.9);</span></p>
+<p class="p1"><span class="s1">            font-style: italic;</span></p>
+<p class="p1"><span class="s1">            font-weight: 400;</span></p>
+<p class="p1"><span class="s1">            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);</span></p>
+<p class="p1"><span class="s1">            animation: pulse 2.5s ease-in-out infinite;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes pulse {</span></p>
+<p class="p1"><span class="s1">            0%, 100% { opacity: 0.7; transform: scale(1); }</span></p>
+<p class="p1"><span class="s1">            50% { opacity: 1; transform: scale(1.05); }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .activity-content {</span></p>
+<p class="p1"><span class="s1">            animation: fadeInUp 0.8s ease-out;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes fadeInUp {</span></p>
+<p class="p1"><span class="s1">            0% {</span></p>
+<p class="p1"><span class="s1">                opacity: 0;</span></p>
+<p class="p1"><span class="s1">                transform: translateY(30px) scale(0.9);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            100% {</span></p>
+<p class="p1"><span class="s1">                opacity: 1;</span></p>
+<p class="p1"><span class="s1">                transform: translateY(0) scale(1);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .day-card.revealed {</span></p>
+<p class="p1"><span class="s1">            border-color: rgba(255, 215, 0, 0.9);</span></p>
+<p class="p1"><span class="s1">            box-shadow:<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                0 30px 60px rgba(255, 215, 0, 0.4),</span></p>
+<p class="p1"><span class="s1">                0 0 60px rgba(255, 215, 0, 0.5),</span></p>
+<p class="p1"><span class="s1">                inset 0 1px 0 rgba(255, 255, 255, 0.4);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        .reveal-animation {</span></p>
+<p class="p1"><span class="s1">            animation: reveal 1s ease-out;</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @keyframes reveal {</span></p>
+<p class="p1"><span class="s1">            0% {</span></p>
+<p class="p1"><span class="s1">                transform: scale(0.7) rotateY(90deg);</span></p>
+<p class="p1"><span class="s1">                opacity: 0;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            50% {</span></p>
+<p class="p1"><span class="s1">                transform: scale(1.1) rotateY(45deg);</span></p>
+<p class="p1"><span class="s1">                opacity: 0.7;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            100% {</span></p>
+<p class="p1"><span class="s1">                transform: scale(1) rotateY(0deg);</span></p>
+<p class="p1"><span class="s1">                opacity: 1;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        @media (max-width: 768px) {</span></p>
+<p class="p1"><span class="s1">            .main-title {</span></p>
+<p class="p1"><span class="s1">                font-size: 2.8rem;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            .subtitle {</span></p>
+<p class="p1"><span class="s1">                font-size: 1.1rem;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            .countdown-timer {</span></p>
+<p class="p1"><span class="s1">                gap: 1.5rem;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            .time-unit {</span></p>
+<p class="p1"><span class="s1">                min-width: 100px;</span></p>
+<p class="p1"><span class="s1">                padding: 2rem 1rem;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            .time-number {</span></p>
+<p class="p1"><span class="s1">                font-size: 2.2rem;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            .calendar-grid {</span></p>
+<p class="p1"><span class="s1">                grid-template-columns: 1fr;</span></p>
+<p class="p1"><span class="s1">                gap: 2rem;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1">    &lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;style&gt;@view-transition { navigation: auto; }&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;script src="/_sdk/data_sdk.js" type="text/javascript"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;script src="https://cdn.tailwindcss.com" type="text/javascript"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"> &lt;/head&gt;</span></p>
+<p class="p1"><span class="s1"> &lt;body&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="snow-container" id="snowContainer"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="twinkling-lights" id="twinklingLights"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;main class="container"&gt;</span></p>
+<p class="p1"><span class="s1">   &lt;header class="header"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;h1 class="main-title" id="mainTitle" data-text="Christmas Count Down Calendar"&gt;Christmas Count Down Calendar&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;p class="subtitle" id="subtitle"&gt;Come back each day to reveal a new festive surprise!&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">   &lt;/header&gt;</span></p>
+<p class="p1"><span class="s1">   &lt;section class="countdown-section"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div class="countdown-label" id="countdownLabel"&gt;</span></p>
+<p class="p1"><span class="s1">     Countdown to December 11th</span></p>
+<p class="p1"><span class="s1">    &lt;/div&gt;&lt;!-- Mode Toggle Button --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div class="mode-toggle-container"&gt;&lt;button class="mode-toggle-btn" id="modeToggleBtn"&gt; &lt;span class="toggle-icon"&gt;🔄&lt;/span&gt; &lt;span class="toggle-text" id="toggleText"&gt;Switch to Live Mode&lt;/span&gt; &lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;div class="mode-indicator" id="modeIndicator"&gt;&lt;span class="mode-badge demo"&gt;DEMO MODE&lt;/span&gt; &lt;span class="mode-description"&gt;All days unlocked for testing&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div class="countdown-timer" id="countdownTimer"&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;div class="time-unit"&gt;&lt;span class="time-number" id="days"&gt;00&lt;/span&gt; &lt;span class="time-label"&gt;Days&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;div class="time-unit"&gt;&lt;span class="time-number" id="hours"&gt;00&lt;/span&gt; &lt;span class="time-label"&gt;Hours&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;div class="time-unit"&gt;&lt;span class="time-number" id="minutes"&gt;00&lt;/span&gt; &lt;span class="time-label"&gt;Minutes&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;div class="time-unit"&gt;&lt;span class="time-number" id="seconds"&gt;00&lt;/span&gt; &lt;span class="time-label"&gt;Seconds&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">     &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">   &lt;/section&gt;</span></p>
+<p class="p1"><span class="s1">   &lt;section class="calendar-grid" id="calendarGrid"&gt;&lt;!-- Calendar days will be generated by JavaScript --&gt;</span></p>
+<p class="p1"><span class="s1">   &lt;/section&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;/main&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;script&gt;</span></p>
+<p class="p1"><span class="s1">        const defaultConfig = {</span></p>
+<p class="p1"><span class="s1">            main_title: "Christmas Count Down Calendar",</span></p>
+<p class="p1"><span class="s1">            subtitle: "Come back each day to reveal a new festive surprise!",</span></p>
+<p class="p1"><span class="s1">            countdown_label: "Countdown to December 11th",</span></p>
+<p class="p1"><span class="s1">            background_color: "#0f172a",</span></p>
+<p class="p1"><span class="s1">            accent_color: "#d4af37",</span></p>
+<p class="p1"><span class="s1">            text_color: "#f8fafc",</span></p>
+<p class="p1"><span class="s1">            surface_color: "rgba(15, 23, 42, 0.6)",</span></p>
+<p class="p1"><span class="s1">            font_family: "Playfair Display",</span></p>
+<p class="p1"><span class="s1">            font_size: 16</span></p>
+<p class="p1"><span class="s1">        };</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        const activities = {</span></p>
+<p class="p1"><span class="s1">            1: "📸 Day 1: The first team to take a photo with Christmas decorations or featuring 5 blue or glittery objects wins!",</span></p>
+<p class="p1"><span class="s1">            2: "😂 Day 2: Christmas Meme Generator Contest",</span></p>
+<p class="p1"><span class="s1">            3: "💝 Day 3: Gratitude Wall — write what you're grateful for this year",</span></p>
+<p class="p1"><span class="s1">            4: "🍷 Day 4: Hot wine meetup at 6 PM with the team",</span></p>
+<p class="p1"><span class="s1">            5: "🤳 Day 5: 15 minutes to take a selfie in front of the GSG office / 1 hour to take a photo with a COMEX member",</span></p>
+<p class="p1"><span class="s1">            8: "💃 Day 8: Just Dance Challenge",</span></p>
+<p class="p1"><span class="s1">            9: "☕ Day 9: Hot Chocolate / Coffee Break Together (30 minutes with Christmas songs)",</span></p>
+<p class="p1"><span class="s1">            10: "🎪 Day 10: Visit the Christmas Market Together",</span></p>
+<p class="p1"><span class="s1">            11: "🎉 Day 11: Celebration!"</span></p>
+<p class="p1"><span class="s1">        };</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        let countdownInterval;</span></p>
+<p class="p1"><span class="s1">        let isDemoMode = true; // Start in demo mode</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        function createSnowflakes() {</span></p>
+<p class="p1"><span class="s1">            const container = document.getElementById('snowContainer');</span></p>
+<p class="p1"><span class="s1">            const snowflakes = ['❄', '❅', '❆', '✦', '✧', '✨'];</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            for (let i = 0; i &lt; 60; i++) {</span></p>
+<p class="p1"><span class="s1">                const snowflake = document.createElement('div');</span></p>
+<p class="p1"><span class="s1">                snowflake.className = 'snowflake';</span></p>
+<p class="p1"><span class="s1">                snowflake.innerHTML = snowflakes[Math.floor(Math.random() * snowflakes.length)];</span></p>
+<p class="p1"><span class="s1">                snowflake.style.left = Math.random() * 100 + '%';</span></p>
+<p class="p1"><span class="s1">                snowflake.style.animationDuration = (Math.random() * 4 + 3) + 's';</span></p>
+<p class="p1"><span class="s1">                snowflake.style.animationDelay = Math.random() * 3 + 's';</span></p>
+<p class="p1"><span class="s1">                container.appendChild(snowflake);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        function createTwinklingLights() {</span></p>
+<p class="p1"><span class="s1">            const container = document.getElementById('twinklingLights');</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            for (let i = 0; i &lt; 80; i++) {</span></p>
+<p class="p1"><span class="s1">                const light = document.createElement('div');</span></p>
+<p class="p1"><span class="s1">                light.className = 'light';</span></p>
+<p class="p1"><span class="s1">                light.style.left = Math.random() * 100 + '%';</span></p>
+<p class="p1"><span class="s1">                light.style.top = Math.random() * 100 + '%';</span></p>
+<p class="p1"><span class="s1">                light.style.animationDelay = Math.random() * 3 + 's';</span></p>
+<p class="p1"><span class="s1">                container.appendChild(light);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        function updateCountdown() {</span></p>
+<p class="p1"><span class="s1">            const now = new Date();</span></p>
+<p class="p1"><span class="s1">            const currentYear = now.getFullYear();</span></p>
+<p class="p1"><span class="s1">            let targetDate = new Date(currentYear, 11, 11); // December 11th</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            // If we're past December 11th, target next year</span></p>
+<p class="p1"><span class="s1">            if (now &gt; targetDate) {</span></p>
+<p class="p1"><span class="s1">                targetDate = new Date(currentYear + 1, 11, 11);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            const timeDiff = targetDate - now;</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            if (timeDiff &gt; 0) {</span></p>
+<p class="p1"><span class="s1">                const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));</span></p>
+<p class="p1"><span class="s1">                const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));</span></p>
+<p class="p1"><span class="s1">                const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));</span></p>
+<p class="p1"><span class="s1">                const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);</span></p>
+<p class="p1"><span class="s1">               <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                document.getElementById('days').textContent = days.toString().padStart(2, '0');</span></p>
+<p class="p1"><span class="s1">                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');</span></p>
+<p class="p1"><span class="s1">                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');</span></p>
+<p class="p1"><span class="s1">                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');</span></p>
+<p class="p1"><span class="s1">            } else {</span></p>
+<p class="p1"><span class="s1">                document.getElementById('days').textContent = '00';</span></p>
+<p class="p1"><span class="s1">                document.getElementById('hours').textContent = '00';</span></p>
+<p class="p1"><span class="s1">                document.getElementById('minutes').textContent = '00';</span></p>
+<p class="p1"><span class="s1">                document.getElementById('seconds').textContent = '00';</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        function createCalendar() {</span></p>
+<p class="p1"><span class="s1">            const grid = document.getElementById('calendarGrid');</span></p>
+<p class="p1"><span class="s1">            // Clear existing cards</span></p>
+<p class="p1"><span class="s1">            grid.innerHTML = '';</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            const now = new Date();</span></p>
+<p class="p1"><span class="s1">            const currentYear = now.getFullYear();</span></p>
+<p class="p1"><span class="s1">            const currentMonth = now.getMonth();</span></p>
+<p class="p1"><span class="s1">            const currentDate = now.getDate();</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            // Check if we're in December</span></p>
+<p class="p1"><span class="s1">            const isDecember = currentMonth === 11;</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            Object.keys(activities).forEach(day =&gt; {</span></p>
+<p class="p1"><span class="s1">                const dayNum = parseInt(day);</span></p>
+<p class="p1"><span class="s1">                const dayCard = document.createElement('div');</span></p>
+<p class="p1"><span class="s1">                dayCard.className = 'day-card';</span></p>
+<p class="p1"><span class="s1">               <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                // Determine availability based on mode</span></p>
+<p class="p1"><span class="s1">                let isAvailable;</span></p>
+<p class="p1"><span class="s1">                if (isDemoMode) {</span></p>
+<p class="p1"><span class="s1">                    // Demo mode - all days available</span></p>
+<p class="p1"><span class="s1">                    isAvailable = true;</span></p>
+<p class="p1"><span class="s1">                } else {</span></p>
+<p class="p1"><span class="s1">                    // Live mode - only available on or after the actual date in December</span></p>
+<p class="p1"><span class="s1">                    isAvailable = isDecember &amp;&amp; currentDate &gt;= dayNum &amp;&amp; dayNum &lt;= 11;</span></p>
+<p class="p1"><span class="s1">                }</span></p>
+<p class="p1"><span class="s1">               <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                if (isAvailable) {</span></p>
+<p class="p1"><span class="s1">                    dayCard.classList.add('available');</span></p>
+<p class="p1"><span class="s1">                    dayCard.innerHTML = `</span></p>
+<p class="p1"><span class="s1">                        &lt;div class="ornament-decoration"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                        &lt;div class="gift-icon"&gt;🎁&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                        &lt;div class="day-number"&gt;Dec ${dayNum}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                        &lt;div class="day-content"&gt;</span></p>
+<p class="p1"><span class="s1">                            &lt;div class="reveal-button"&gt;</span></p>
+<p class="p1"><span class="s1">                                &lt;div class="mystery-text"&gt;🎄 Click to reveal today's activity! 🎄&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                                &lt;div class="click-hint"&gt;Tap the gift above </span><span class="s2">↑</span><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                            &lt;div class="activity-content" style="display: none;"&gt;${activities[day]}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                    `;</span></p>
+<p class="p1"><span class="s1">                   <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                    dayCard.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1">                        const revealButton = dayCard.querySelector('.reveal-button');</span></p>
+<p class="p1"><span class="s1">                        const activityContent = dayCard.querySelector('.activity-content');</span></p>
+<p class="p1"><span class="s1">                        const giftIcon = dayCard.querySelector('.gift-icon');</span></p>
+<p class="p1"><span class="s1">                       <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                        if (revealButton &amp;&amp; activityContent) {</span></p>
+<p class="p1"><span class="s1">                            // Add reveal animation</span></p>
+<p class="p1"><span class="s1">                            dayCard.classList.add('reveal-animation');</span></p>
+<p class="p1"><span class="s1">                           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                            // Hide reveal button and show activity</span></p>
+<p class="p1"><span class="s1">                            revealButton.style.display = 'none';</span></p>
+<p class="p1"><span class="s1">                            activityContent.style.display = 'block';</span></p>
+<p class="p1"><span class="s1">                           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                            // Change gift icon to celebration</span></p>
+<p class="p1"><span class="s1">                            giftIcon.innerHTML = '🎉';</span></p>
+<p class="p1"><span class="s1">                           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                            // Add a sparkle effect</span></p>
+<p class="p1"><span class="s1">                            setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1">                                dayCard.classList.add('revealed');</span></p>
+<p class="p1"><span class="s1">                            }, 100);</span></p>
+<p class="p1"><span class="s1">                        }</span></p>
+<p class="p1"><span class="s1">                    });</span></p>
+<p class="p1"><span class="s1">                } else {</span></p>
+<p class="p1"><span class="s1">                    dayCard.classList.add('locked');</span></p>
+<p class="p1"><span class="s1">                    const ordinalSuffix = getOrdinalSuffix(dayNum);</span></p>
+<p class="p1"><span class="s1">                    dayCard.innerHTML = `</span></p>
+<p class="p1"><span class="s1">                        &lt;div class="gift-icon"&gt;🔒&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                        &lt;div class="day-number"&gt;Dec ${dayNum}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                        &lt;div class="locked-message"&gt;Come back on December ${dayNum}${ordinalSuffix} to unlock this surprise!&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                    `;</span></p>
+<p class="p1"><span class="s1">                }</span></p>
+<p class="p1"><span class="s1">               <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">                grid.appendChild(dayCard);</span></p>
+<p class="p1"><span class="s1">            });</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        function getOrdinalSuffix(num) {</span></p>
+<p class="p1"><span class="s1">            const j = num % 10;</span></p>
+<p class="p1"><span class="s1">            const k = num % 100;</span></p>
+<p class="p1"><span class="s1">            if (j == 1 &amp;&amp; k != 11) return "st";</span></p>
+<p class="p1"><span class="s1">            if (j == 2 &amp;&amp; k != 12) return "nd";</span></p>
+<p class="p1"><span class="s1">            if (j == 3 &amp;&amp; k != 13) return "rd";</span></p>
+<p class="p1"><span class="s1">            return "th";</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        function toggleMode() {</span></p>
+<p class="p1"><span class="s1">            isDemoMode = !isDemoMode;</span></p>
+<p class="p1"><span class="s1">            updateModeUI();</span></p>
+<p class="p1"><span class="s1">            createCalendar(); // Recreate calendar with new mode</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        function updateModeUI() {</span></p>
+<p class="p1"><span class="s1">            const toggleText = document.getElementById('toggleText');</span></p>
+<p class="p1"><span class="s1">            const modeIndicator = document.getElementById('modeIndicator');</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            if (isDemoMode) {</span></p>
+<p class="p1"><span class="s1">                toggleText.textContent = 'Switch to Live Mode';</span></p>
+<p class="p1"><span class="s1">                modeIndicator.innerHTML = `</span></p>
+<p class="p1"><span class="s1">                    &lt;span class="mode-badge demo"&gt;DEMO MODE&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">                    &lt;span class="mode-description"&gt;All days unlocked for testing&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">                `;</span></p>
+<p class="p1"><span class="s1">            } else {</span></p>
+<p class="p1"><span class="s1">                toggleText.textContent = 'Switch to Demo Mode';</span></p>
+<p class="p1"><span class="s1">                modeIndicator.innerHTML = `</span></p>
+<p class="p1"><span class="s1">                    &lt;span class="mode-badge live"&gt;LIVE MODE&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">                    &lt;span class="mode-description"&gt;Days unlock on their actual dates&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">                `;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        async function onConfigChange(config) {</span></p>
+<p class="p1"><span class="s1">            const mainTitle = document.getElementById('mainTitle');</span></p>
+<p class="p1"><span class="s1">            const subtitle = document.getElementById('subtitle');</span></p>
+<p class="p1"><span class="s1">            const countdownLabel = document.getElementById('countdownLabel');</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            if (mainTitle) {</span></p>
+<p class="p1"><span class="s1">                mainTitle.textContent = config.main_title || defaultConfig.main_title;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            if (subtitle) {</span></p>
+<p class="p1"><span class="s1">                subtitle.textContent = config.subtitle || defaultConfig.subtitle;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">            if (countdownLabel) {</span></p>
+<p class="p1"><span class="s1">                countdownLabel.textContent = config.countdown_label || defaultConfig.countdown_label;</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">            // Apply font family</span></p>
+<p class="p1"><span class="s1">            const customFont = config.font_family || defaultConfig.font_family;</span></p>
+<p class="p1"><span class="s1">            const baseFontStack = 'serif';</span></p>
+<p class="p1"><span class="s1">            document.querySelectorAll('.main-title, .day-number, .time-number').forEach(el =&gt; {</span></p>
+<p class="p1"><span class="s1">                el.style.fontFamily = `${customFont}, ${baseFontStack}`;</span></p>
+<p class="p1"><span class="s1">            });</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">            // Apply font size scaling</span></p>
+<p class="p1"><span class="s1">            const baseSize = config.font_size || defaultConfig.font_size;</span></p>
+<p class="p1"><span class="s1">            document.body.style.fontSize = `${baseSize}px`;</span></p>
+<p class="p1"><span class="s1">            if (mainTitle) mainTitle.style.fontSize = `${baseSize * 2.2}px`;</span></p>
+<p class="p1"><span class="s1">            if (subtitle) subtitle.style.fontSize = `${baseSize * 1.1}px`;</span></p>
+<p class="p1"><span class="s1">            document.querySelectorAll('.day-number').forEach(el =&gt; {</span></p>
+<p class="p1"><span class="s1">                el.style.fontSize = `${baseSize * 1.6}px`;</span></p>
+<p class="p1"><span class="s1">            });</span></p>
+<p class="p1"><span class="s1">            document.querySelectorAll('.time-number').forEach(el =&gt; {</span></p>
+<p class="p1"><span class="s1">                el.style.fontSize = `${baseSize * 1.6}px`;</span></p>
+<p class="p1"><span class="s1">            });</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">            // Apply colors</span></p>
+<p class="p1"><span class="s1">            const backgroundColor = config.background_color || defaultConfig.background_color;</span></p>
+<p class="p1"><span class="s1">            const accentColor = config.accent_color || defaultConfig.accent_color;</span></p>
+<p class="p1"><span class="s1">            const textColor = config.text_color || defaultConfig.text_color;</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, #0d47a1 50%, #1565c0 100%)`;</span></p>
+<p class="p1"><span class="s1">            document.body.style.color = textColor;</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            document.querySelectorAll('.main-title, .day-number, .time-number, .countdown-label').forEach(el =&gt; {</span></p>
+<p class="p1"><span class="s1">                el.style.color = accentColor;</span></p>
+<p class="p1"><span class="s1">            });</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        function mapToCapabilities(config) {</span></p>
+<p class="p1"><span class="s1">            return {</span></p>
+<p class="p1"><span class="s1">                recolorables: [</span></p>
+<p class="p1"><span class="s1">                    {</span></p>
+<p class="p1"><span class="s1">                        get: () =&gt; config.background_color || defaultConfig.background_color,</span></p>
+<p class="p1"><span class="s1">                        set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1">                            config.background_color = value;</span></p>
+<p class="p1"><span class="s1">                            window.elementSdk.setConfig({ background_color: value });</span></p>
+<p class="p1"><span class="s1">                        }</span></p>
+<p class="p1"><span class="s1">                    },</span></p>
+<p class="p1"><span class="s1">                    {</span></p>
+<p class="p1"><span class="s1">                        get: () =&gt; config.accent_color || defaultConfig.accent_color,</span></p>
+<p class="p1"><span class="s1">                        set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1">                            config.accent_color = value;</span></p>
+<p class="p1"><span class="s1">                            window.elementSdk.setConfig({ accent_color: value });</span></p>
+<p class="p1"><span class="s1">                        }</span></p>
+<p class="p1"><span class="s1">                    },</span></p>
+<p class="p1"><span class="s1">                    {</span></p>
+<p class="p1"><span class="s1">                        get: () =&gt; config.text_color || defaultConfig.text_color,</span></p>
+<p class="p1"><span class="s1">                        set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1">                            config.text_color = value;</span></p>
+<p class="p1"><span class="s1">                            window.elementSdk.setConfig({ text_color: value });</span></p>
+<p class="p1"><span class="s1">                        }</span></p>
+<p class="p1"><span class="s1">                    }</span></p>
+<p class="p1"><span class="s1">                ],</span></p>
+<p class="p1"><span class="s1">                borderables: [],</span></p>
+<p class="p1"><span class="s1">                fontEditable: {</span></p>
+<p class="p1"><span class="s1">                    get: () =&gt; config.font_family || defaultConfig.font_family,</span></p>
+<p class="p1"><span class="s1">                    set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1">                        config.font_family = value;</span></p>
+<p class="p1"><span class="s1">                        window.elementSdk.setConfig({ font_family: value });</span></p>
+<p class="p1"><span class="s1">                    }</span></p>
+<p class="p1"><span class="s1">                },</span></p>
+<p class="p1"><span class="s1">                fontSizeable: {</span></p>
+<p class="p1"><span class="s1">                    get: () =&gt; config.font_size || defaultConfig.font_size,</span></p>
+<p class="p1"><span class="s1">                    set: (value) =&gt; {</span></p>
+<p class="p1"><span class="s1">                        config.font_size = value;</span></p>
+<p class="p1"><span class="s1">                        window.elementSdk.setConfig({ font_size: value });</span></p>
+<p class="p1"><span class="s1">                    }</span></p>
+<p class="p1"><span class="s1">                }</span></p>
+<p class="p1"><span class="s1">            };</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        function mapToEditPanelValues(config) {</span></p>
+<p class="p1"><span class="s1">            return new Map([</span></p>
+<p class="p1"><span class="s1">                ["main_title", config.main_title || defaultConfig.main_title],</span></p>
+<p class="p1"><span class="s1">                ["subtitle", config.subtitle || defaultConfig.subtitle],</span></p>
+<p class="p1"><span class="s1">                ["countdown_label", config.countdown_label || defaultConfig.countdown_label]</span></p>
+<p class="p1"><span class="s1">            ]);</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1"> </span></p>
+<p class="p1"><span class="s1">        // Initialize everything</span></p>
+<p class="p1"><span class="s1">        document.addEventListener('DOMContentLoaded', async () =&gt; {</span></p>
+<p class="p1"><span class="s1">            createSnowflakes();</span></p>
+<p class="p1"><span class="s1">            createTwinklingLights();</span></p>
+<p class="p1"><span class="s1">            createCalendar();</span></p>
+<p class="p1"><span class="s1">            updateModeUI(); // Initialize mode UI</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            // Add toggle button event listener</span></p>
+<p class="p1"><span class="s1">            const modeToggleBtn = document.getElementById('modeToggleBtn');</span></p>
+<p class="p1"><span class="s1">            if (modeToggleBtn) {</span></p>
+<p class="p1"><span class="s1">                modeToggleBtn.addEventListener('click', toggleMode);</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            // Start countdown</span></p>
+<p class="p1"><span class="s1">            updateCountdown();</span></p>
+<p class="p1"><span class="s1">            countdownInterval = setInterval(updateCountdown, 1000);</span></p>
+<p class="p1"><span class="s1">           <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">            // Initialize Element SDK</span></p>
+<p class="p1"><span class="s1">            if (window.elementSdk) {</span></p>
+<p class="p1"><span class="s1">                await window.elementSdk.init({</span></p>
+<p class="p1"><span class="s1">                    defaultConfig,</span></p>
+<p class="p1"><span class="s1">                    onConfigChange,</span></p>
+<p class="p1"><span class="s1">                    mapToCapabilities,</span></p>
+<p class="p1"><span class="s1">                    mapToEditPanelValues</span></p>
+<p class="p1"><span class="s1">                });</span></p>
+<p class="p1"><span class="s1">            }</span></p>
+<p class="p1"><span class="s1">        });</span></p>
+<p class="p1"><span class="s1">    &lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"> &lt;script&gt;(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a008f4e03773d11',t:'MTc2MzM5NjQ3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&amp;&amp;(document.onreadystatechange=e,c())}}}})();&lt;/script&gt;&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
